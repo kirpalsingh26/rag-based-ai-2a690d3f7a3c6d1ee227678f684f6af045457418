@@ -1,0 +1,207 @@
+FIGURE PROMPTS FOR GOOGLE GEMINI IMAGE GENERATION
+Project: Offline RAG Assistant for Sigma Web Development Course
+Team: Prabhjot Kaur (2303036), Rachna (2303044), Alok (2321094)
+
+Global Style (use for all figures):
+- Professional academic diagram style, clean vector graphics, white background.
+- Palette: navy (#0B1020), cyan (#00D1FF), gray (#64748B), green (#22C55E).
+- Font style: Inter / Segoe UI, readable labels, consistent line thickness.
+- Resolution: 1920x1080, 16:9.
+- Add clear title at top and figure number at bottom-right.
+- Avoid decorative elements; focus on clarity and structure.
+
+=====================================================================
+Figure 3.1 - System Architecture
+=====================================================================
+Gemini Prompt:
+Create a professional system architecture diagram for an "Offline RAG Assistant for Sigma Web Development Course". Show left-to-right pipeline blocks with arrows:
+1) Videos Folder
+2) FFmpeg Audio Extraction
+3) Whisper Transcription + Translation
+4) Chunking with Metadata (title, number, start, end, text)
+5) Embedding Generation (bge-m3 via Ollama)
+6) Local Store (embeddings.joblib)
+7) User Query
+8) Query Embedding
+9) Cosine Similarity Retrieval (Top-k)
+10) Prompt Construction
+11) Llama3.2 Generation (Ollama)
+12) CLI Output with Lecture + Timestamp Guidance
+Use grouped containers for "Data Preparation" and "Query-Time Inference". Use clean vector boxes and directional arrows.
+
+=====================================================================
+Figure 3.2 - Flowchart
+=====================================================================
+Gemini Prompt:
+Create a flowchart for the query workflow of an offline RAG assistant. Steps:
+Start -> Load embeddings.joblib -> Ask user question -> Create query embedding -> Compute cosine similarity -> Select top 5 chunks -> Build prompt -> Generate answer with Llama3.2 -> Display response -> Save response.txt -> End.
+Add one decision diamond after question input: "Course-related question?".
+If No -> "Show: only course-related questions supported" -> End.
+If Yes -> continue flow.
+Use standard flowchart symbols and professional layout.
+
+=====================================================================
+Figure 3.3 - DFD Level 0
+=====================================================================
+Gemini Prompt:
+Create a Data Flow Diagram Level 0 (context diagram) for an Offline RAG Assistant.
+External entities: Student/User, Course Video Repository, Ollama Service.
+Main process: "Offline RAG Assistant System".
+Data flows:
+- User -> System: Natural language query
+- System -> User: Answer with video name + timestamps
+- Video Repository -> System: Lecture videos/audio/chunks
+- System -> Ollama: Embedding and generation requests
+- Ollama -> System: Embeddings and generated text
+Use classic DFD notation with clear labels.
+
+=====================================================================
+Figure 3.4 - DFD Level 1
+=====================================================================
+Gemini Prompt:
+Create a DFD Level 1 for Offline RAG Assistant with these processes:
+P1 Video-to-Audio Conversion,
+P2 Transcription & Chunk Creation,
+P3 Embedding Generation,
+P4 Knowledge Base Storage,
+P5 Query Processing,
+P6 Similarity Retrieval,
+P7 Prompt + Response Generation.
+Data stores:
+D1 Audio Files,
+D2 JSON Chunks,
+D3 Embeddings Store,
+D4 Prompt/Response Logs.
+External entities: User, Ollama.
+Draw labeled data flows between entities, processes, and stores. Professional academic DFD style.
+
+=====================================================================
+Figure 3.5 - ER Diagram
+=====================================================================
+Gemini Prompt:
+Create an ER diagram for the project database/knowledge schema.
+Entities and attributes:
+- Video(video_id PK, lecture_no, title)
+- Chunk(chunk_id PK, video_id FK, start_time, end_time, text)
+- Embedding(embedding_id PK, chunk_id FK, vector)
+- Query(query_id PK, query_text, created_at)
+- Response(response_id PK, query_id FK, answer_text)
+- RetrievalResult(result_id PK, query_id FK, chunk_id FK, similarity_score, rank)
+Relationships:
+Video 1-to-many Chunk,
+Chunk 1-to-1 Embedding,
+Query 1-to-1 Response,
+Query many-to-many Chunk via RetrievalResult.
+Use crow's foot notation and readable labels.
+
+=====================================================================
+Figure 3.6 - Use Case Diagram
+=====================================================================
+Gemini Prompt:
+Create a UML Use Case Diagram for "Offline RAG Assistant".
+Actors: Student, Admin/Developer.
+Student use cases: Ask Question, View Top Matching Chunks, Read AI Answer.
+Admin/Developer use cases: Process Videos, Generate Chunks, Build Embeddings, Run Query System, Maintain Models.
+System boundary: Offline RAG Assistant.
+Include proper actor symbols and oval use cases with associations.
+
+=====================================================================
+Figure 3.7 - Class Diagram
+=====================================================================
+Gemini Prompt:
+Create a UML Class Diagram for the Python project.
+Classes and key methods:
+- VideoProcessor: convert_to_audio()
+- ChunkCreator: transcribe_audio(), create_chunks(), save_json()
+- EmbeddingService: create_embedding()
+- KnowledgeBase: load_embeddings(), save_embeddings()
+- Retriever: compute_similarity(), top_k_results()
+- PromptBuilder: build_prompt()
+- LLMService: generate_response()
+- CLIApp: run(), display_table(), display_answer()
+Show associations:
+CLIApp uses Retriever, PromptBuilder, LLMService.
+Retriever depends on KnowledgeBase and EmbeddingService.
+ChunkCreator output is consumed by KnowledgeBase.
+Use UML class notation with compartments.
+
+=====================================================================
+Figure 3.8 - Activity Diagram
+=====================================================================
+Gemini Prompt:
+Create a UML Activity Diagram for user query lifecycle.
+Flow:
+Initial node -> User enters question -> Validate input -> [Decision: related to course?]
+No branch -> Show restriction message -> Final node.
+Yes branch -> Generate query embedding -> Retrieve top-k chunks -> Build prompt -> Generate LLM response -> Display answer -> Save response.txt -> Final node.
+Use swimlane style with lanes: User and System.
+
+=====================================================================
+Figure 5.1 - Home Screen
+=====================================================================
+Gemini Prompt:
+Generate a realistic terminal UI screenshot style image for the project home screen.
+Include:
+- Banner: "Sigma Web Dev Course AI"
+- Subtitle: "Powered by Llama 3.2 + bge-m3 embeddings"
+- Status line: "Knowledge base loaded"
+- Clean rich-style panel borders
+- Professional CLI look on dark background
+Do not include unrelated code.
+
+=====================================================================
+Figure 5.2 - Query Interface
+=====================================================================
+Gemini Prompt:
+Generate a terminal UI mock screenshot for query input interface.
+Include:
+- Section divider: "Ask Your Question"
+- Prompt: "Your Question:"
+- Example typed query: "Where are semantic tags explained in this course?"
+- Cursor at end of line
+- Same theme as home screen for consistency
+Professional, clean, readable.
+
+=====================================================================
+Figure 5.3 - Retrieval Results
+=====================================================================
+Gemini Prompt:
+Generate a terminal UI mock screenshot showing top matching retrieval results table.
+Table columns:
+#, Video, No., Start, End, Excerpt.
+Show 5 rows with realistic values from HTML/CSS lectures.
+Highlight one relevant row for "Semantic Tags in HTML" with lecture number 11 and timestamp around 0m40s-4m17s.
+Use rich-style rounded table borders and color-coded columns.
+
+=====================================================================
+Figure 5.4 - AI Generated Response
+=====================================================================
+Gemini Prompt:
+Generate a terminal UI mock screenshot for final AI response panel.
+Include:
+- Section title: "AI Response"
+- Multi-line answer recommending a specific video and timestamps
+- Example guidance: "Watch Video 11: Semantic Tags in HTML from 0m40s to 4m17s"
+- Footer line: "Response saved to response.txt"
+Maintain same CLI style and professional formatting.
+
+=====================================================================
+HOW TO USE IN GEMINI
+=====================================================================
+1) Open Google Gemini.
+2) Paste one figure prompt at a time.
+3) Ask Gemini: "Generate this as a high-resolution diagram image (1920x1080)."
+4) Download and save with names:
+   - figure_3_1_system_architecture.png
+   - figure_3_2_flowchart.png
+   - figure_3_3_dfd_level_0.png
+   - figure_3_4_dfd_level_1.png
+   - figure_3_5_er_diagram.png
+   - figure_3_6_use_case.png
+   - figure_3_7_class_diagram.png
+   - figure_3_8_activity_diagram.png
+   - figure_5_1_home_screen.png
+   - figure_5_2_query_interface.png
+   - figure_5_3_retrieval_results.png
+   - figure_5_4_ai_response.png
+5) Insert into report with proper captions and numbering.

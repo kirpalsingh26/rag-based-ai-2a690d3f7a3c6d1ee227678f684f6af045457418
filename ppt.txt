@@ -1,0 +1,254 @@
+Create a world-class, defense-ready, interview-focused PowerPoint presentation for my real project.
+
+PROJECT TITLE
+Offline RAG Assistant for Sigma Web Development Course
+
+TEAM DETAILS (USE EXACTLY AS WRITTEN)
+- Prabhjot Kaur - 2303036
+- Rachna - 2303044
+- Alok - 2321094
+
+ONE-LINE VALUE PROPOSITION
+Turn long course videos into an intelligent, timestamp-aware local Q&A assistant.
+
+PROJECT CONTEXT (USE THESE DETAILS EXPLICITLY)
+- The system is fully local (offline-first) using Ollama.
+- Data source: Sigma web development lectures (~18 videos covering HTML/CSS basics).
+- Pipeline scripts used:
+  - process_video.py -> converts videos to mp3 using FFmpeg
+  - create_chunks.py -> Whisper transcription/translation + timestamped chunks to JSON
+  - read_chunks.py -> embedding generation (bge-m3) + local store (embeddings.joblib)
+  - process_incoming.py -> query embedding + cosine retrieval + prompting + LLM response
+- Core models:
+  - Embedding: bge-m3
+  - Generation: llama3.2
+- UX: Rich-based CLI output with top matching chunks + final guided answer.
+
+TARGET AUDIENCE
+1) College examiners (clarity + originality)
+2) Technical peers (architecture + implementation depth)
+3) Recruiters (impact + engineering decisions)
+
+PRIMARY GOAL
+Craft a presentation that can score high in academic evaluation AND perform strongly in interviews.
+
+DESIGN DIRECTION (STRICT)
+- Premium modern style: deep navy background, cyan highlights, white text.
+- Typography: clean sans-serif (Poppins/Inter/Segoe UI).
+- No text-heavy slides; concise, high-signal bullets.
+- Consistent visual system (same icon family, spacing rhythm, alignment grid).
+- Use subtle transitions only (Fade/Morph).
+- Every slide must communicate one clear takeaway.
+- Tone must remain strictly professional and academic.
+- No slang, no casual phrasing, no memes, and no decorative emojis.
+- Keep wording formal, concise, and presentation-board ready.
+
+OUTPUT FORMAT (MANDATORY FOR EVERY SLIDE)
+For each slide, provide ALL items below in this order:
+1) Slide title
+2) Slide objective (1 sentence)
+3) 3-6 high-impact bullet points
+4) Speaker notes (90-140 words)
+5) Visual blueprint (exact diagram/chart/table/mockup idea)
+6) Presenter emphasis line (what to stress while speaking)
+7) Transition line to next slide
+
+BUILD AN 18-SLIDE DECK WITH THIS EXACT FLOW
+
+Slide 1 - Title & Positioning
+- Title, subtitle, name, role, date
+- Subtitle: "Local AI Q&A over course videos using Whisper + Embeddings + LLM"
+- Add a strong positioning phrase: "From passive content to interactive learning"
+- Include team member names and roll numbers in a clean 2-column layout.
+
+Slide 2 - Executive Snapshot
+- What I built, who it helps, and why it matters
+- 3 quantified highlights (realistic estimates)
+- One short success statement for immediate impact
+
+Slide 3 - Problem Framing
+- Pain in long-form learning videos
+- Why manual seeking fails
+- Student frustration + time cost
+- Include one concrete scenario of missed concept discovery
+
+Slide 4 - Why Existing Approaches Fall Short
+- Notes/search limitations
+- Keyword search vs semantic intent mismatch
+- No timestamp-grounded answer generation
+
+Slide 5 - Solution Overview (RAG in Simple Terms)
+- Retrieve relevant chunks first, then generate response
+- Grounded answers with lecture guidance
+- Local-first privacy and low recurring cost
+
+Slide 6 - End-to-End Architecture
+- Show full flow:
+  Videos -> Audio -> Transcription -> Chunking -> Embeddings -> Retrieval -> Prompting -> LLM -> User Answer
+- Include module boundaries and data artifacts (JSON, embeddings.joblib, prompt.txt, response.txt)
+
+Slide 7 - Data Preparation Pipeline
+- Video-to-audio conversion (FFmpeg)
+- Whisper-based transcription/translation
+- Timestamp chunk extraction
+- JSON schema and metadata quality checks
+
+Slide 8 - Knowledge Base Construction
+- Embedding each chunk with bge-m3
+- Chunk id strategy + metadata linking
+- Persisting vectors in local serialized store
+- Why this enables fast repeated querying
+
+Slide 9 - Retrieval Engine Deep Dive
+- Query embedding generation
+- Cosine similarity ranking
+- Top-k retrieval logic (k=5)
+- Include formula in math notation:
+  similarity(q, c) = (q . c) / (||q|| ||c||)
+- Explain retrieval precision trade-off
+
+Slide 10 - Prompt Engineering & Guardrails
+- Prompt structure and instruction hierarchy
+- Domain restriction: only course-related Q&A
+- Hallucination reduction through grounded chunks
+- Output style: human, guided, timestamp-aware
+
+Slide 11 - UX Walkthrough (CLI)
+- Ask question -> see top chunks -> get final answer
+- Rich table output and readability
+- Realistic sample question + shortened sample answer
+
+Slide 12 - Technology Stack & Rationale
+- Python ecosystem choices
+- Ollama for local serving
+- Model choices and practical reasons
+- Why this stack is reproducible for student projects
+
+Slide 13 - Performance & Validation
+- Ingestion-time vs query-time separation
+- Latency and relevance observations
+- Small metrics table (realistic values)
+- Manual validation protocol (top-k relevance inspection)
+
+Slide 14 - Comparative Benchmark
+- Table: Traditional Learning vs This RAG Assistant
+- Compare speed, effort, precision, guidance, personalization, privacy
+- Include one mini chart (time saved per query)
+
+Slide 15 - Limitations (Honest Engineering View)
+- Transcription noise impact
+- Top-k/context-window limitations
+- Absence of reranker
+- CLI accessibility constraints
+
+Slide 16 - Future Roadmap (Product Thinking)
+- Hybrid retrieval (BM25 + dense)
+- Cross-encoder reranking
+- Web UI with clickable timestamps
+- Multilingual queries + analytics feedback loop
+
+Slide 17 - Deployment, Scale & Reusability
+- How to adapt pipeline for any course/domain
+- Cost profile: local inference advantages
+- Suggested packaging: script bundle -> web app/API
+
+Slide 18 - Conclusion + Q&A
+- Strong closing statement
+- Key takeaway in one line
+- Thank you + contact
+
+AFTER THE 18 SLIDES, ADD THESE BONUS SECTIONS
+
+A) 30-second elevator pitch (interview-ready)
+B) 2-minute concise walkthrough script
+C) Viva/defense Q&A (minimum 12 high-quality questions with ideal answers)
+D) Resume content pack:
+   - 1-line impact statement
+   - 3 achievement bullets
+   - ATS-friendly project paragraph
+E) Live demo narration script:
+   - before demo
+   - during demo
+   - fallback line if output is imperfect
+F) "If asked tough questions" defense lines (5 crisp rebuttals)
+
+WRITING RULES (STRICT)
+- Use clear, confident, non-generic language.
+- Prefer concrete claims over buzzwords.
+- Keep technical explanations interview-deep but understandable for non-experts.
+- Every slide must contain at least one practical takeaway.
+- Do not use filler phrases or repetitive wording.
+
+QUALITY BAR CHECKLIST (MUST PASS)
+1) Narrative flow feels like product storytelling, not disconnected topics.
+2) Technical depth is sufficient for architecture discussion.
+3) Academic evaluators can assess originality and method clearly.
+4) Recruiters can identify impact, ownership, and decision quality.
+5) Final output is directly pasteable into PPT body + speaker notes.
+
+GOOGLE GEMINI SLIDES AI DESIGN BLOCK (APPLY STRICTLY)
+You are generating this deck specifically for Google Slides AI / Gemini-assisted slide generation.
+
+Layout and visual rules:
+- Use 16:9 widescreen layout.
+- Keep one core message per slide.
+- Max 28-35 words on slide body (speaker notes can be longer).
+- Use strong visual hierarchy: title -> key point -> supporting bullets.
+- Prefer visual-first slides (diagram, timeline, table, icon cards) over text-heavy slides.
+- Keep large margins and whitespace; avoid dense text blocks.
+
+Theme tokens:
+- Background: #0B1020 (deep navy)
+- Primary accent: #00D1FF (cyan)
+- Secondary accent: #7C3AED (violet)
+- Text primary: #F8FAFC
+- Text secondary: #CBD5E1
+- Success highlight: #22C55E
+- Warning highlight: #F59E0B
+
+Typography tokens:
+- Title font: Poppins SemiBold (or Inter Bold fallback)
+- Body font: Inter Regular (or Segoe UI fallback)
+- Title size: 40-46
+- Section title size: 30-34
+- Body size: 20-24
+- Notes size: 14-16
+
+Component patterns to use repeatedly:
+1) Problem/Solution split card (left pain, right fix)
+2) 5-step process chevron/timeline
+3) Architecture block diagram with directional arrows
+4) Comparison table with highlighted winning column
+5) KPI strip (3 metrics with icons)
+6) Roadmap swimlane (Now / Next / Later)
+
+Image and icon guidance:
+- Use consistent outline icons (education, AI, search, clock, shield, server).
+- Prefer flat vector illustrations over busy photos.
+- Use one hero visual on title slide and one architecture visual on system slide.
+- Keep all visuals high contrast for projector readability.
+
+Animation guidance for Google Slides:
+- Use Fade for most elements.
+- Use appear-on-click only for progressive explanation (max 3 builds/slide).
+- Avoid flashy transitions and excessive motion.
+
+Gemini-specific prompt behavior:
+- When creating each slide, first output: "Slide Intent" in one sentence.
+- Then output concise slide text that is directly placeable.
+- Then output "Design Instructions for Gemini" with exact layout (e.g., "Two-column 40/60 with icon row at bottom").
+- Keep generated design instructions deterministic and reusable.
+
+Accessibility and presentation quality:
+- Maintain WCAG-friendly contrast.
+- Avoid color-only meaning; pair with labels/icons.
+- Ensure text is readable from back row in classroom.
+- Use consistent footer: project name + slide number.
+
+Final Gemini formatting check:
+Before finalizing, verify each slide has:
+1) Clear headline insight
+2) Minimal but strong body text
+3) One specific visual direction
+4) Presenter-friendly flow
+5) Consistent theme tokens applied

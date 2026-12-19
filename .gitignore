@@ -1,0 +1,17 @@
+
+# GitHub Bulk Uploader Safety Rules
+.DS_Store
+node_modules/
+.venv/
+venv/
+__pycache__/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+*credentials*
+*secrets*

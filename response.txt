@@ -1,0 +1,61 @@
+**Overview**
+
+CSS stands for Cascading Style Sheets, which is used to supplement HTML and create styled pages. CSS has selectors that help in selecting any element, and it is used to add styles to HTML pages.
+
+### Detailed Breakdown
+
+#### Introduction to CSS
+
+* CSS is used to style HTML pages.
+* HTML was never intended to create styled pages, but CSS takes the responsibility of styling the page.
+* CSS has selectors that help in selecting any element.
+
+#### CSS Selectors
+
+* A selector is used to select any element in CSS.
+* Example: `div` selector is used to select all div elements on the page.
+
+#### CSS Declaration
+
+* Declaration is used to define the style of an element.
+* Example: `color: red` declaration is used to set the color of an element to red.
+
+#### Inline CSS
+
+* Inline CSS is used to add styles to an HTML element using the `style` attribute.
+* Example: `<div style="color: red">This text will be red</div>`
+
+#### Internal CSS
+
+* Internal CSS is used to add styles to an HTML page using a `style` tag.
+* Example: `<style>h1 { color: yellow; }</style><h1>This text will be yellow</h1>`
+
+#### External CSS
+
+* External CSS is used to add styles to an HTML page using a separate CSS file.
+* Example: Create a file named `styles.css` and link it to the HTML file using the `link` tag: `<link rel="stylesheet" type="text/css" href="styles.css">`
+
+#### CSS Properties
+
+* CSS properties are used to define the style of an element.
+* Example: `background-color`, `font-size`, `color` are some common CSS properties.
+
+#### CSS Tags
+
+* CSS tags are used to define the style of an element.
+* Example: `div`, `h1`, `p` are some common CSS tags.
+
+### Key Takeaways
+
+* Use CSS selectors to select elements and add styles.
+* Use CSS declarations to define the style of an element.
+* Use inline CSS to add styles to an HTML element.
+* Use internal CSS to add styles to an HTML page.
+* Use external CSS to add styles to an HTML page.
+* Use CSS properties to define the style of an element.
+* Use CSS tags to define the style of an element.
+
+### Where to Watch
+
+- **Video 14 — Introduction to CSS** (`0m 00s – 1m 18s`)
+- **Video 15 — Inline, Internal & External CSS** (`0m 00s – 1m 15s`, `3m 06s – 4m 58s`, `8m 42s – 10m 28s`)

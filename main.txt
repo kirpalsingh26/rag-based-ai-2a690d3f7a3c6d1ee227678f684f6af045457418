@@ -1,0 +1,16 @@
+ollama serve
+ollama pull bge-m3
+ollama pull llama3.2
+
+cd /Users/kirpalsingh/Desktop/rag-based-ai-2a690d3f7a3c6d1ee227678f684f6af045457418
+python3 -m venv .venv
+source .venv/bin/activate
+pip install pandas numpy scikit-learn joblib requests
+
+python process_incoming.py
+
+python read_chunks.py
+
+source .venv/bin/activate && python3 process_incoming.py
+
+source .venv/bin/activate && python3 process_incoming.py <<< "What is CSS and how to use it?"
